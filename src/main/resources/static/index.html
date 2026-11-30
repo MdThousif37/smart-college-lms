@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusFlow · Smart College LMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+  <div id="authView" class="auth-shell">
+    <section class="auth-art">
+      <div class="brand brand-light"><span class="brand-mark">C</span><span>campus<span
+            class="brand-dot">flow</span></span></div>
+      <div class="art-copy"><span class="eyebrow">YOUR CAMPUS, CONNECTED</span>
+        <h1>Learning moves<br><em>forward.</em></h1>
+        <p>One calm, connected space for courses, assignments and academic progress.</p>
+      </div>
+      <div class="art-bottom"><span>✦</span> Built for curious minds</div>
+      <div class="art-orb orb-one"></div>
+      <div class="art-orb orb-two"></div>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="mobile-brand brand"><span class="brand-mark">C</span><span>campus<span
+              class="brand-dot">flow</span></span></div>
+        <div class="auth-heading"><span class="eyebrow">WELCOME TO CAMPUSFLOW</span>
+          <h2 id="authTitle">Sign in to your space</h2>
+          <p id="authSubtitle">Continue where your learning left off.</p>
+        </div>
+        <div class="auth-tabs"><button class="tab active" id="loginTab">Sign in</button><button class="tab"
+            id="registerTab">Create account</button></div>
+        <form id="authForm">
+          <label id="nameField" class="field hidden">Full name<input id="fullName" placeholder="Your full name"
+              autocomplete="name"></label>
+          <label class="field">Email address<input id="email" type="email" placeholder="you@college.edu" required
+              autocomplete="email"></label>
+          <label class="field">Password<input id="password" type="password" placeholder="At least 8 characters" required
+              minlength="8" autocomplete="current-password"></label>
+          <button class="btn btn-primary full" id="authSubmit" type="submit">Sign in <span>→</span></button>
+          <p class="form-note" id="authMessage">Student accounts can be created here. Teacher and admin accounts are
+            provisioned by an administrator.</p>
+        </form>
+        <div class="demo-note"><span class="status-dot"></span> Demo-ready interface · Connect your college account
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">C</span><span>campus<span class="brand-dot">flow</span></span></div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">◫</span> Overview</button>
+        <button class="nav-item" data-page="courses"><span class="nav-icon">▤</span> My courses</button>
+        <button class="nav-item" data-page="library"><span class="nav-icon">▧</span> Online library</button>
+        <button class="nav-item" data-page="assignments"><span class="nav-icon">▣</span> Assignments <span
+            class="nav-count" id="assignmentCount">0</span></button>
+        <button class="nav-item" data-page="announcements"><span class="nav-icon">◉</span> Announcements</button>
+        <button class="nav-item teacher-only hidden" data-page="manage"><span class="nav-icon">＋</span> Manage
+          content</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">✦</div><strong>Keep growing</strong>
+          <p>Small steps make big progress.</p>
+        </div><button class="profile-mini" id="profileButton"><span class="avatar" id="avatarInitial">S</span><span
+            class="profile-text"><strong id="sideName">Student</strong><small id="sideRole">Student
+              account</small></span><span class="more">···</span></button>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><button class="mobile-menu" id="menuButton">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="pageCrumb">Overview</strong></div>
+        <div class="top-actions"><span class="today-label" id="todayLabel"></span><button class="icon-button"
+            title="Notifications">♧</button><button class="avatar top-avatar" id="topAvatar">S</button></div>
+      </header>
+      <div class="content-wrap">
+        <section id="overviewPage" class="page">
+          <div class="welcome-row">
+            <div><span class="eyebrow" id="welcomeEyebrow">YOUR LEARNING SPACE</span>
+              <h1>Good to see you, <span id="welcomeName">there</span> <span class="wave">✦</span></h1>
+              <p>Here’s what’s happening with your learning today.</p>
+            </div>
+            <div class="date-chip" id="dateChip"></div>
+          </div>
+          <div class="stat-grid">
+            <article class="stat-card">
+              <div class="stat-top"><span>Active courses</span><span class="stat-icon purple">▤</span></div><strong
+                id="statCourses">0</strong><small><span class="trend">↗</span> Courses in your workspace</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Assignments</span><span class="stat-icon orange">▣</span></div><strong
+                id="statAssignments">0</strong><small>Available to review</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Announcements</span><span class="stat-icon green">◉</span></div><strong
+                id="statAnnouncements">0</strong><small>Updates from your campus</small>
+            </article>
+          </div>
+          <section class="panel progress-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow">YOUR LEARNING JOURNEY</span>
+                <h2>My learning progress</h2>
+              </div>
+              <button class="text-link" data-goto="courses">View courses →</button>
+            </div>
+            <div id="overviewEnrollments" class="progress-grid"></div>
+          </section>
+          <div class="section-grid">
+            <section class="panel courses-panel">
+              <div class="panel-heading">
+                <div><span class="eyebrow">KEEP THE MOMENTUM</span>
+                  <h2>Explore your courses</h2>
+                </div><button class="text-link" data-goto="courses">View all →</button>
+              </div>
+              <div id="overviewCourses" class="course-grid compact-grid"></div>
+            </section>
+            <section class="panel announcement-panel">
+              <div class="panel-heading">
+                <div><span class="eyebrow">CAMPUS BULLETIN</span>
+                  <h2>Latest updates</h2>
+                </div><button class="text-link" data-goto="announcements">See all →</button>
+              </div>
+              <div id="overviewAnnouncements" class="announcement-list"></div>
+            </section>
+          </div>
+        </section>
+        <section id="coursesPage" class="page hidden">
+          <div class="page-heading">
+            <div><span class="eyebrow">YOUR LEARNING LIBRARY</span>
+              <h1>Explore courses</h1>
+              <p>Enrol in a course to add it to your learning list.</p>
+            </div>
+          </div>
+          <section class="panel" style="margin-bottom:18px">
+            <div class="panel-heading">
+              <div><span class="eyebrow">YOUR PROGRESS</span>
+                <h2>My enrolled courses</h2>
+              </div><span class="pill" id="enrolledCount">0 enrolled</span>
+            </div>
+            <div id="myEnrollments" class="enrollment-list">
+              <div class="empty-state">You have not enrolled in any courses yet.</div>
+            </div>
+          </section>
+          <div class="panel-heading">
+            <div><span class="eyebrow">COURSE CATALOGUE</span>
+              <h2>Available courses</h2>
+            </div>
+          </div>
+          <div id="allCourses" class="course-grid"></div>
+        </section>
+        <section id="libraryPage" class="page hidden">
+          <div class="page-heading library-heading">
+            <div><span class="eyebrow">CAMPUS RESOURCES</span>
+              <h1>Online library</h1>
+              <p>Browse, search and read course resources shared by your campus.</p>
+            </div>
+          </div>
+          <section id="libraryAdminControls" class="panel library-upload-panel hidden">
+            <div class="panel-heading">
+              <div><span class="eyebrow">LIBRARY MANAGEMENT</span>
+                <h2>Upload a PDF resource</h2>
+              </div>
+            </div>
+            <form id="libraryUploadForm" class="library-upload-form">
+              <label class="field">Title<input name="title" required maxlength="255" placeholder="Resource title"></label>
+              <label class="field">Author<input name="author" placeholder="Author name"></label>
+              <label class="field">Category<input name="category" placeholder="e.g. Computer Science"></label>
+              <label class="field library-description-field">Description<textarea name="description" rows="3"
+                  placeholder="What is this resource about?"></textarea></label>
+              <label class="field library-file-field">PDF file<input name="file" type="file" accept="application/pdf,.pdf"
+                  required></label>
+              <div class="library-upload-action">
+                <button class="btn btn-primary" id="libraryUploadButton" type="submit">Upload PDF →</button>
+                <p class="inline-message" id="libraryUploadMessage" aria-live="polite"></p>
+              </div>
+            </form>
+          </section>
+          <section class="panel library-browser">
+            <div class="library-tools">
+              <form id="librarySearchForm" class="library-search-form">
+                <label class="field">Search resources
+                  <input id="librarySearchInput" type="search" placeholder="Search title or author">
+                </label>
+                <button class="btn btn-primary" type="submit">Search</button>
+              </form>
+              <label class="field library-category-filter">Category
+                <select id="libraryCategoryFilter">
+                  <option value="">All categories</option>
+                </select>
+              </label>
+            </div>
+            <div id="libraryResults" class="library-grid" aria-live="polite">
+              <div class="empty-state">Loading library resources…</div>
+            </div>
+          </section>
+        </section>
+        <section id="assignmentsPage" class="page hidden">
+          <div class="page-heading">
+            <div><span class="eyebrow">STAY ON TRACK</span>
+              <h1>Assignments</h1>
+              <p>Keep an eye on your tasks and upcoming deadlines.</p>
+            </div>
+          </div>
+          <div id="allAssignments" class="stack-list"></div>
+        </section>
+        <section id="announcementsPage" class="page hidden">
+          <div class="page-heading">
+            <div><span class="eyebrow">WHAT'S HAPPENING</span>
+              <h1>Announcements</h1>
+              <p>Important news and updates from your campus.</p>
+            </div>
+          </div>
+          <div id="allAnnouncements" class="stack-list"></div>
+        </section>
+        <section id="managePage" class="page hidden">
+          <div class="page-heading">
+            <div><span class="eyebrow">TEACHER WORKSPACE</span>
+              <h1>Manage content</h1>
+              <p>Share resources and keep your students up to date.</p>
+            </div>
+          </div>
+          <div class="manage-grid teacher-only hidden">
+            <form class="panel form-panel" id="courseForm">
+              <div class="panel-heading">
+                <div><span class="eyebrow">COURSE LIBRARY</span>
+                  <h2>Create a course</h2>
+                </div>
+              </div><label class="field">Course title<input name="title" required
+                  placeholder="e.g. Introduction to Java"></label><label class="field">Category<input name="category"
+                  placeholder="Computer Science"></label><label class="field">Short description<textarea
+                  name="description" rows="3" placeholder="What will students learn?"></textarea></label><label
+                class="field">Instructor name<input name="instructor" placeholder="Your name"></label><button
+                class="btn btn-primary" type="submit">Publish course →</button>
+              <p class="inline-message" id="courseMessage"></p>
+            </form>
+            <form class="panel form-panel" id="lessonForm">
+              <div class="panel-heading">
+                <div><span class="eyebrow">COURSE CONTENT</span>
+                  <h2>Add a lesson</h2>
+                </div>
+              </div>
+              <label class="field">Course
+                <select id="lessonCourse" name="courseId" required>
+                  <option value="">Select a course</option>
+                </select>
+              </label>
+              <label class="field">Lesson title<input name="title" required placeholder="e.g. Java fundamentals"></label>
+              <label class="field">Lesson content<textarea name="content" rows="5"
+                  placeholder="Write the lesson content..."></textarea></label>
+              <label class="field">Lesson order<input name="lessonOrder" type="number" min="1"
+                  placeholder="Automatically assigned if empty"></label>
+              <button class="btn btn-primary" id="lessonSubmit" type="submit">Add lesson →</button>
+              <p class="inline-message" id="lessonMessage" aria-live="polite"></p>
+            </form>
+            <form class="panel form-panel" id="assignmentForm">
+              <div class="panel-heading">
+                <div><span class="eyebrow">STUDENT TASKS</span>
+                  <h2>Create an assignment</h2>
+                </div>
+              </div><label class="field">Assignment title<input name="title" required
+                  placeholder="e.g. Java basics worksheet"></label><label class="field">Course<input name="course"
+                  placeholder="Introduction to Java"></label><label class="field">Description<textarea
+                  name="description" rows="3" placeholder="Instructions for students"></textarea></label><label
+                class="field">Due date<input name="dueDate" type="date"></label><button class="btn btn-primary"
+                type="submit">Publish assignment →</button>
+              <p class="inline-message" id="assignmentMessage"></p>
+            </form>
+            <form class="panel form-panel" id="announcementForm">
+              <div class="panel-heading">
+                <div><span class="eyebrow">CAMPUS BULLETIN</span>
+                  <h2>Post an announcement</h2>
+                </div>
+              </div><label class="field">Announcement title<input name="title" required
+                  placeholder="e.g. Lab schedule update"></label><label class="field">Message<textarea name="message"
+                  rows="4" required placeholder="Write your update..."></textarea></label><label
+                class="field">Audience<select name="audience">
+                  <option value="ALL">Everyone</option>
+                  <option value="STUDENT">Students</option>
+                  <option value="TEACHER">Teachers</option>
+                </select></label><button class="btn btn-primary" type="submit">Publish announcement →</button>
+              <p class="inline-message" id="announcementMessage"></p>
+            </form>
+          </div>
+        </section>
+        <footer class="footer">© <span id="year"></span> CampusFlow <span>·</span> Learn together, move forward.
+        </footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+
+</html>
