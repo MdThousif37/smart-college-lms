@@ -4,6 +4,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    try {
+      if (localStorage.getItem('campusflow_theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch {
+      // Keep the default theme when storage is unavailable.
+    }
+  </script>
   <title>CampusFlow · Smart College LMS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,8 +88,9 @@
     <main class="main-area">
       <header class="topbar"><button class="mobile-menu" id="menuButton">☰</button>
         <div class="breadcrumb">Workspace <span>/</span> <strong id="pageCrumb">Overview</strong></div>
-        <div class="top-actions"><span class="today-label" id="todayLabel"></span><button class="icon-button"
-            title="Notifications">♧</button><button class="avatar top-avatar" id="topAvatar">S</button></div>
+        <div class="top-actions"><span class="today-label" id="todayLabel"></span><button class="icon-button" id="themeToggle"
+            type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode"><span
+              aria-hidden="true">♧</span></button><button class="avatar top-avatar" id="topAvatar">S</button></div>
       </header>
       <div class="content-wrap">
         <section id="overviewPage" class="page">

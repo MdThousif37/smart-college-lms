@@ -1,6 +1,11 @@
 const API = '/api';
 let currentUser = null;
-let token = localStorage.getItem('campusflow_token');
+let token;
+try {
+  token = localStorage.getItem('campusflow_token');
+} catch {
+  token = null;
+}
 let authMode = 'login';
 let enrolledCourseIds = new Set();
 let libraryResources = [];
@@ -9,6 +14,26 @@ const selectedLessonIndices = new Map();
 const pendingLessonCompletions = new Set();
 const $ = (id) => document.getElementById(id);
 const authView = $('authView'), appView = $('appView');
+const themeToggle = $('themeToggle');
+const themeRoot = document.documentElement;
+
+function updateThemeToggle() {
+  const isDark = themeRoot.dataset.theme === 'dark';
+  themeToggle.setAttribute('aria-pressed', String(isDark));
+  themeToggle.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+}
+
+updateThemeToggle();
+themeToggle.addEventListener('click', () => {
+  const theme = themeRoot.dataset.theme === 'dark' ? 'light' : 'dark';
+  themeRoot.dataset.theme = theme;
+  updateThemeToggle();
+  try {
+    localStorage.setItem('campusflow_theme', theme);
+  } catch {
+    // The selected theme still applies to this page.
+  }
+});
 
 function escapeHtml(value = '') {
   return String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -56,7 +81,14 @@ $('authForm').addEventListener('submit', async e => {
   if (authMode === 'register') { body.fullName = $('fullName').value.trim(); }
   try {
     const result = await api(authMode === 'login' ? '/auth/login' : '/auth/register', { method: 'POST', body: JSON.stringify(body) });
-    token = result.token; localStorage.setItem('campusflow_token', token); currentUser = result; enterApp();
+    token = result.token;
+    try {
+      localStorage.setItem('campusflow_token', token);
+    } catch {
+      // Keep the token in memory for this page.
+    }
+    currentUser = result;
+    enterApp();
   } catch (err) { showToast(err.message); }
   finally { $('authSubmit').disabled = false; }
 });
@@ -499,7 +531,18 @@ document.querySelectorAll('.nav-item').forEach(el => el.addEventListener('click'
 }));
 document.querySelectorAll('[data-goto]').forEach(el => el.addEventListener('click', () => navigate(el.dataset.goto)));
 $('menuButton').addEventListener('click', () => $('sidebar').classList.toggle('open'));
-$('profileButton').addEventListener('click', () => { localStorage.removeItem('campusflow_token'); token = null; currentUser = null; appView.classList.add('hidden'); authView.classList.remove('hidden'); showToast('You have been signed out.'); });
+$('profileButton').addEventListener('click', () => {
+  try {
+    localStorage.removeItem('campusflow_token');
+  } catch {
+    // Continue signing out of the current page.
+  }
+  token = null;
+  currentUser = null;
+  appView.classList.add('hidden');
+  authView.classList.remove('hidden');
+  showToast('You have been signed out.');
+});
 async function submitForm(formId, path, messageId, transform = (v) => v) {
   $(formId).addEventListener('submit', async e => {
     e.preventDefault(); const form = e.currentTarget; const values = Object.fromEntries(new FormData(form).entries());
